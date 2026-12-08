@@ -7,8 +7,9 @@ above this module sees anything but the plaintext photo.
 """
 
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
+from app.common import upload_db
 from app.common.crypto import decrypt, encrypt
 from app.config import get_settings
 
@@ -30,21 +31,41 @@ def sniff_mime(data: bytes) -> str | None:
     return None
 
 
+def _in_database() -> bool:
+    return get_settings().upload_storage == "database"
+
+
+def _owned_ref(user_id: uuid.UUID, image_ref: str) -> bool:
+    """True when `image_ref` names a file directly in the owner's folder (SC-01), checked on the
+    string alone so the database backend applies the same rule as the disk backend."""
+    path = PurePosixPath(image_ref)
+    return ".." not in path.parts and path.parent == PurePosixPath("meals", str(user_id))
+
+
 def _user_dir(upload_dir: Path, user_id: uuid.UUID) -> Path:
     return Path(upload_dir) / "meals" / str(user_id)
 
 
 def save_photo(upload_dir: Path, user_id: uuid.UUID, data: bytes, mime_type: str) -> str:
+    name = f"{uuid.uuid4()}.{ALLOWED_TYPES[mime_type]}"
+    ref = f"meals/{user_id}/{name}"
+    ciphertext = encrypt(data, get_settings().upload_encryption_key)
+    if _in_database():
+        upload_db.save(ref, user_id, ciphertext)
+        return ref
     folder = _user_dir(upload_dir, user_id)
     folder.mkdir(parents=True, exist_ok=True)
-    name = f"{uuid.uuid4()}.{ALLOWED_TYPES[mime_type]}"
-    (folder / name).write_bytes(encrypt(data, get_settings().upload_encryption_key))
-    return f"meals/{user_id}/{name}"
+    (folder / name).write_bytes(ciphertext)
+    return ref
 
 
 def resolve_photo(upload_dir: Path, user_id: uuid.UUID, image_ref: str) -> Path | None:
     """Path of an existing photo owned by `user_id`, or None (SC-01: no cross-user access)."""
     if not image_ref:
+        return None
+    if _in_database():
+        if _owned_ref(user_id, image_ref) and upload_db.exists(image_ref, user_id):
+            return Path(image_ref)
         return None
     folder = _user_dir(upload_dir, user_id).resolve()
     candidate = (Path(upload_dir) / image_ref).resolve()
@@ -55,6 +76,11 @@ def resolve_photo(upload_dir: Path, user_id: uuid.UUID, image_ref: str) -> Path 
 
 def read_photo(upload_dir: Path, user_id: uuid.UUID, image_ref: str) -> bytes | None:
     """The decrypted photo owned by `user_id`, or None when it does not resolve (SC-01)."""
+    if _in_database():
+        stored = upload_db.read(image_ref, user_id) if _owned_ref(user_id, image_ref) else None
+        if stored is None:
+            return None
+        return decrypt(stored, get_settings().upload_encryption_key)
     path = resolve_photo(upload_dir, user_id, image_ref)
     if path is None:
         return None
@@ -62,6 +88,10 @@ def read_photo(upload_dir: Path, user_id: uuid.UUID, image_ref: str) -> bytes | 
 
 
 def delete_photo(upload_dir: Path, user_id: uuid.UUID, image_ref: str) -> None:
+    if _in_database():
+        if image_ref and _owned_ref(user_id, image_ref):
+            upload_db.remove(image_ref, user_id)
+        return
     path = resolve_photo(upload_dir, user_id, image_ref)
     if path is not None:
         path.unlink(missing_ok=True)

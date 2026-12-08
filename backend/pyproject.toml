@@ -2,7 +2,7 @@
 name = "nutrisense-api"
 version = "0.1.0"
 description = "NutriSense AI API application (FastAPI)"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
@@ -64,3 +64,11 @@ filterwarnings = [
 
 [tool.ruff.lint.isort]
 known-third-party = ["alembic"]
+
+# Vercel deployment (docs/DEPLOYMENT-VERCEL.md). The function imports `app` from app/asgi.py,
+# and every deploy applies migrations first, as the Docker image does at start-up (NFR-13).
+[tool.vercel]
+entrypoint = "app.asgi:app"
+
+[tool.vercel.scripts]
+build = "alembic upgrade head"
