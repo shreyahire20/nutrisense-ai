@@ -69,3 +69,16 @@ def test_app_startup_fails_without_required_config(monkeypatch):
 
     with pytest.raises(ValidationError, match="jwt_secret"), TestClient(create_app()):
         pass
+
+
+def test_plain_postgres_urls_use_the_psycopg_driver(monkeypatch):
+    """Neon/Vercel hand out postgres:// URLs; the API must still use psycopg 3."""
+    from app.config import get_settings
+
+    for url in ("postgres://u:p@host/db?sslmode=require", "postgresql://u:p@host/db"):
+        monkeypatch.setenv("DATABASE_URL", url)
+        get_settings.cache_clear()
+        assert get_settings().database_url.startswith("postgresql+psycopg://u:p@host/db")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@host/db")
+    get_settings.cache_clear()
+    assert get_settings().database_url == "postgresql+psycopg://u:p@host/db"
