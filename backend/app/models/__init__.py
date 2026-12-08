@@ -6,6 +6,7 @@ from app.models.enums import LinkedEntityType, MealSource, MealStatus
 from app.models.food_item import FoodItem
 from app.models.meal_log import MealLog
 from app.models.quick_tap_response import QuickTapResponse
+from app.models.stored_upload import StoredUpload
 from app.models.user import User
 
 __all__ = [
@@ -17,5 +18,6 @@ __all__ = [
     "MealSource",
     "MealStatus",
     "QuickTapResponse",
+    "StoredUpload",
     "User",
 ]
