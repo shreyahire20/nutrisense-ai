@@ -1,0 +1,57 @@
+# NutriSense AI – local development stack (CONTEXT.md §7 Level 2 containers).
+# Copy .env.example to .env first. Object storage is a local volume until WP9 (NFR-07).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nutri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nutri}
+      POSTGRES_DB: ${POSTGRES_DB:-nutri}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nutri} -d ${POSTGRES_DB:-nutri}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nutri}:${POSTGRES_PASSWORD:-nutri}@db:5432/${POSTGRES_DB:-nutri}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_EXPIRES_MINUTES: ${JWT_EXPIRES_MINUTES:-1440}
+      CORS_ORIGINS: '["http://localhost:${WEB_PORT:-5173}"]'
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
+      GEMINI_THINKING_LEVEL: ${GEMINI_THINKING_LEVEL:-}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-60}
+      USDA_API_KEY: ${USDA_API_KEY:-}
+      USDA_TIMEOUT_SECONDS: ${USDA_TIMEOUT_SECONDS:-2}
+      NUTRITION_CACHE_TTL_SECONDS: ${NUTRITION_CACHE_TTL_SECONDS:-86400}
+      NUTRITION_CACHE_MAX_ENTRIES: ${NUTRITION_CACHE_MAX_ENTRIES:-2000}
+      UPLOAD_DIR: /data/uploads
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:${API_PORT:-8000}
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  uploads:

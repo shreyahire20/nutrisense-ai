@@ -1,0 +1,9 @@
+# The evaluation package is a standalone script tree that imports the backend by path, so a
+# few module-level imports must follow sys.path setup (E402).
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# RUF001/2/3: the project writes prose with en dashes, matching CONTEXT.md and the specs.
+ignore = ["E402", "RUF001", "RUF002", "RUF003"]

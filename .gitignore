@@ -1,0 +1,35 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# uploads / local data
+uploads/
+
+
+# e2e (WP7): Playwright artefacts and the test server's upload volume
+e2e/test-results/
+e2e/playwright-report/
+e2e/.uploads/
+
+# evaluation: a scratch file the scanned-PDF generator writes
+evaluation/.tmp-scan.pdf

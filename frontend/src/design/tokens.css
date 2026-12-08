@@ -1,0 +1,202 @@
+/*
+ * NutriSense design tokens (specs/NUTRI-18.md AC-1). The only file that defines a colour.
+ *
+ * Colours are named for their job, not their hue, so a component asks for "secondary label on
+ * a surface" and each theme decides what that is. Every text/background pairing used by
+ * components.css is checked for WCAG AA in both themes by contrast.test.ts.
+ *
+ * Motion follows Apple's fluid-interface guidance: critically damped springs (no overshoot –
+ * nothing in this app is flicked), sampled into CSS `linear()` so they need no library.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Colour: surfaces (iOS grouped-background model) --- */
+  --color-bg: #f2f2f7;               /* page behind grouped content */
+  --color-surface: #ffffff;          /* cards, grouped rows, fields */
+  --color-fill: #e9e9ee;             /* segmented track, gray buttons, skeletons */
+  --color-fill-pressed: #dcdce1;
+  --color-separator: #d1d1d6;        /* hairlines between rows; decorative, not a boundary */
+  --color-field-border: #8a8a8e;     /* input outlines – a UI boundary, so ≥ 3:1 */
+
+  /* --- Colour: text --- */
+  --color-label: #1c1c1e;
+  --color-label-secondary: #636366;
+  --color-placeholder: #6e6e73;
+
+  /* --- Colour: accent (the product green) --- */
+  --color-accent-fill: #1f7a35;      /* filled buttons, selected segments and chips */
+  --color-accent-fill-pressed: #196a2d;
+  --color-on-accent: #ffffff;
+  --color-accent-text: #1f7a35;      /* links, plain buttons, icons */
+  --color-accent-tint: #e2efe5;      /* tinted buttons, done checklist slots */
+  --color-focus: #1f7a35;
+
+  /* --- Colour: status --- */
+  --color-destructive: #c4001a;
+  --color-high-bg: #e2efe5;
+  --color-high-text: #1b5e2b;
+  --color-medium-bg: #fff0d1;
+  --color-medium-text: #7a4a00;
+  --color-low-bg: #fde4e2;
+  --color-low-text: #9b1c1c;
+  --color-user-bg: #e8e8f7;
+  --color-user-text: #33337a;
+
+  /* --- Colour: chart series (macros) ---
+     Categorical slots 1–3 of the dataviz reference palette, in fixed order, validated with
+     validate_palette.js (CVD ΔE ≥ 9.2 in both modes). Fat is 2.8:1 on white, so every macro
+     is also labelled in text – never identified by colour alone. */
+  --color-protein: #2a78d6;
+  --color-carbs: #eb6834;
+  --color-fat: #1baf7a;
+
+  /* --- Materials (translucent chrome; see §12 of the apple-design skill) --- */
+  --material-bar: rgba(242, 242, 247, 0.78);
+  --material-bar-edge: rgba(60, 60, 67, 0.16);
+  --material-blur: saturate(180%) blur(20px);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* --- Elevation --- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-thumb: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  /* --- Typography: the system font, with size-specific tracking and leading (§15) --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-sans);
+  /* name: size / line-height / tracking – the iOS text styles */
+  --text-large-title: 700 2.125rem/1.2 var(--font-sans);   /* 34/41 */
+  --track-large-title: -0.022em;
+  --text-title2: 700 1.375rem/1.27 var(--font-sans);       /* 22/28 */
+  --track-title2: -0.018em;
+  --text-title3: 600 1.25rem/1.25 var(--font-sans);        /* 20/25 */
+  --track-title3: -0.017em;
+  --text-headline: 600 1.0625rem/1.29 var(--font-sans);    /* 17/22 */
+  --track-headline: -0.024em;
+  --text-body: 400 1.0625rem/1.29 var(--font-sans);        /* 17/22 */
+  --track-body: -0.024em;
+  --text-callout: 400 1rem/1.31 var(--font-sans);          /* 16/21 */
+  --track-callout: -0.02em;
+  --text-subhead: 400 0.9375rem/1.33 var(--font-sans);     /* 15/20 */
+  --track-subhead: -0.015em;
+  --text-footnote: 400 0.8125rem/1.38 var(--font-sans);    /* 13/18 */
+  --track-footnote: -0.005em;
+  --text-caption: 500 0.75rem/1.33 var(--font-sans);       /* 12/16 */
+  --track-caption: 0em;
+  --text-numeral: 700 2.75rem/1.1 var(--font-rounded);     /* big stat figures */
+  --track-numeral: -0.025em;
+
+  /* --- Spacing: 4 pt grid, in rem so it scales with the user's text size --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --gutter: 1rem;                    /* side margin at phone width */
+
+  /* --- Radius (continuous-looking corners at these sizes) --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 999px;
+
+  /* --- Size --- */
+  --tap: 2.75rem;                    /* 44 px minimum touch target (AC-6) */
+  --tap-large: 3.25rem;
+  --content-max: 40rem;
+  --content-wide: 72rem;
+
+  /* --- Motion --- */
+  /* Critically damped spring, response 0.3 s, sampled over 400 ms. */
+  --ease-spring: linear(0, 0.0974, 0.2816, 0.4656, 0.6189, 0.7361, 0.821, 0.8806, 0.9213, 0.9487,
+    0.9668, 0.9787, 0.9864, 0.9914, 0.9945, 0.9966, 1);
+  --dur-spring: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-press: 100ms;
+  --dur-fade: 180ms;
+  --press-scale: 0.97;
+}
+
+/* Engines without linear() fall back to a spring-like curve rather than to `ease`. */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root { --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000;
+    --color-surface: #1c1c1e;
+    --color-fill: #2c2c2e;
+    --color-fill-pressed: #3a3a3c;
+    --color-separator: #38383a;
+    --color-field-border: #8e8e93;
+
+    --color-label: #ffffff;
+    --color-label-secondary: #aeaeb2;
+    --color-placeholder: #98989d;
+
+    /* Bright green with dark text: white on a green this bright fails AA, and a green dark
+       enough for white text disappears against the dark fills. */
+    --color-accent-fill: #30d158;
+    --color-accent-fill-pressed: #28b84c;
+    --color-on-accent: #000000;
+    --color-accent-text: #30d158;
+    --color-accent-tint: #173821;
+    --color-focus: #30d158;
+
+    --color-destructive: #ff6961;
+    --color-high-bg: #173821;
+    --color-high-text: #7ee29a;
+    --color-medium-bg: #3d2e0a;
+    --color-medium-text: #ffd479;
+    --color-low-bg: #451a1a;
+    --color-low-text: #ff9d97;
+    --color-user-bg: #25254a;
+    --color-user-text: #c2c2ff;
+
+    --color-protein: #3987e5;
+    --color-carbs: #d95926;
+    --color-fat: #199e70;
+
+    --material-bar: rgba(22, 22, 24, 0.78);
+    --material-bar-edge: rgba(255, 255, 255, 0.12);
+    --scrim: rgba(0, 0, 0, 0.5);
+    --shadow-card: none;
+    --shadow-thumb: 0 3px 8px rgba(0, 0, 0, 0.4);
+    --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Reduced transparency: chrome becomes solid (§14). */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --material-bar: var(--color-bg);
+    --material-blur: none;
+  }
+}
+
+/* More contrast: solid hairlines become visible boundaries, secondary text darkens. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-separator: var(--color-field-border);
+    --color-label-secondary: var(--color-label);
+    --material-bar: var(--color-bg);
+    --material-blur: none;
+  }
+}
+
+/* Reduced motion: no springs or slides, only short cross-fades (§14). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-spring: 150ms;
+    --ease-spring: ease;
+    --press-scale: 1;
+  }
+}

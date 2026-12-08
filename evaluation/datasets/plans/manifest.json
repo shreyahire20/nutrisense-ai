@@ -1,0 +1,749 @@
+{
+  "kind": "plans",
+  "cases": [
+    {
+      "id": "plan-clean-01",
+      "file": "plan-clean-01.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "Oats 60 g with skimmed milk",
+              "banana"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "Grilled chicken 150 g",
+              "Mixed salad"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "Baked salmon 120 g",
+              "Steamed broccoli"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 1800,
+            "unit": "kcal"
+          },
+          {
+            "name": "protein",
+            "value": 120,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no fried food",
+            "kind": "avoid"
+          },
+          {
+            "text": "avoid all nuts",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-clean-02",
+      "file": "plan-clean-02.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Morning meal",
+            "items": [
+              "Greek yoghurt 200 g",
+              "Blueberries 80 g"
+            ]
+          },
+          {
+            "name": "Midday meal",
+            "items": [
+              "Lentil soup",
+              "Wholegrain roll"
+            ]
+          },
+          {
+            "name": "Evening meal",
+            "items": [
+              "Tofu stir fry 200 g"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 2000,
+            "unit": "kcal"
+          },
+          {
+            "name": "carbohydrate",
+            "value": 220,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no dairy after 18:00",
+            "kind": "avoid"
+          },
+          {
+            "text": "limit salt",
+            "kind": "limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-clean-03",
+      "file": "plan-clean-03.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "porridge with cinnamon"
+            ]
+          },
+          {
+            "name": "Snack 1",
+            "items": [
+              "apple",
+              "20 g almonds"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "brown rice 80 g",
+              "turkey breast 130 g",
+              "green beans"
+            ]
+          },
+          {
+            "name": "Snack 2",
+            "items": [
+              "cottage cheese 150 g"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "vegetable omelette"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 2200,
+            "unit": "kcal"
+          },
+          {
+            "name": "protein",
+            "value": 140,
+            "unit": "g"
+          },
+          {
+            "name": "fat",
+            "value": 70,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "sugary drinks",
+            "kind": "avoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-clean-04",
+      "file": "plan-clean-04.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "Scrambled eggs",
+              "wholemeal toast"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "Quinoa bowl with chickpeas"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "White fish 150 g with sweet potato"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 1650,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "shellfish",
+            "kind": "allergy"
+          },
+          {
+            "text": "processed meat",
+            "kind": "avoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-clean-05",
+      "file": "plan-clean-05.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "boiled eggs",
+              "avocado"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "Chicken salad with olive oil"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "Beef stew 200 g with carrots"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "protein",
+            "value": 150,
+            "unit": "g"
+          },
+          {
+            "name": "calories",
+            "value": 2400,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no gluten",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-clean-06",
+      "file": "plan-clean-06.pdf",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Early breakfast",
+            "items": [
+              "overnight oats 70 g"
+            ]
+          },
+          {
+            "name": "Post-workout",
+            "items": [
+              "whey shake",
+              "banana"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "pasta 100 g with tuna"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "roast vegetables",
+              "halloumi"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "energy",
+            "value": 2600,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "limit caffeine",
+            "kind": "limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-degraded-01-spacing",
+      "file": "plan-degraded-01-spacing.pdf",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "oats",
+              "milk"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "chicken",
+              "salad"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "soup"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "kcal",
+            "value": 1700,
+            "unit": "kcal"
+          },
+          {
+            "name": "protein",
+            "value": 110,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no peanuts",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-degraded-02-mixed-units",
+      "file": "plan-degraded-02-mixed-units.pdf",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "oats",
+              "milk"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "chicken breast",
+              "rice"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "cod",
+              "spinach"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "energy",
+            "value": 1950,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no milk products",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-degraded-03-typos",
+      "file": "plan-degraded-03-typos.pdf",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "yoghurt",
+              "fruit"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "sandwich with ham"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "chicken",
+              "rice"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 1850,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "shellfish",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-degraded-04-two-column",
+      "file": "plan-degraded-04-two-column.pdf",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "porridge"
+            ]
+          },
+          {
+            "name": "Snack",
+            "items": [
+              "pear"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "salmon 140 g",
+              "rice"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "lentil curry"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 2100,
+            "unit": "kcal"
+          },
+          {
+            "name": "protein",
+            "value": 130,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "sesame",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-scanned-01",
+      "file": "plan-scanned-01.pdf",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "eggs",
+              "toast"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "chicken",
+              "rice"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "fish",
+              "vegetables"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 1900,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no peanuts",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-scanned-02",
+      "file": "plan-scanned-02.pdf",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Morning",
+            "items": [
+              "smoothie with oats"
+            ]
+          },
+          {
+            "name": "Midday",
+            "items": [
+              "quinoa salad"
+            ]
+          },
+          {
+            "name": "Evening",
+            "items": [
+              "turkey",
+              "potatoes"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "protein",
+            "value": 125,
+            "unit": "g"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "sugary snacks",
+            "kind": "avoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-scanned-03",
+      "file": "plan-scanned-03.pdf",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "muesli 50 g"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "beef 150 g",
+              "salad"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "soup",
+              "bread"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 2050,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "limit salt",
+            "kind": "limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-scanned-04-noisy",
+      "file": "plan-scanned-04-noisy.pdf",
+      "tags": [
+        "scanned",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "banana",
+              "yoghurt"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "pasta with tomato"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "omelette"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "energy",
+            "value": 1750,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "no milk",
+            "kind": "allergy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-scanned-05-noisy",
+      "file": "plan-scanned-05-noisy.pdf",
+      "tags": [
+        "scanned",
+        "degraded"
+      ],
+      "expected": {
+        "meal_slots": [
+          {
+            "name": "Breakfast",
+            "items": [
+              "toast",
+              "jam"
+            ]
+          },
+          {
+            "name": "Lunch",
+            "items": [
+              "tuna salad"
+            ]
+          },
+          {
+            "name": "Dinner",
+            "items": [
+              "chicken soup"
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "name": "calories",
+            "value": 1600,
+            "unit": "kcal"
+          }
+        ],
+        "restrictions": [
+          {
+            "text": "avoid nuts",
+            "kind": "allergy"
+          }
+        ]
+      }
+    }
+  ]
+}

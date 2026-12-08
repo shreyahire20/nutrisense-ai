@@ -1,0 +1,61 @@
+/*
+ * Element defaults (specs/NUTRI-18.md). Plain element selectors only; everything with a class
+ * lives in components.css (component styles) or layout.css (layout helpers).
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Whatever is scrolled into view (focus, find-in-page, a tap target) clears the sticky nav
+     bar and bottom action bar instead of landing underneath them. */
+  scroll-padding-top: calc(var(--tap) + var(--space-4));
+}
+
+body {
+  margin: 0;
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  color: var(--color-label);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Controls take the text colour of where they sit unless a component says otherwise – never
+   the colour of some other variant, which is how "This week" became white on white. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* One focus ring for everything, shown for keyboard focus only (AC-4). */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent-tint);
+}

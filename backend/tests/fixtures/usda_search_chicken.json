@@ -1,0 +1,34 @@
+{
+  "totalHits": 2,
+  "foods": [
+    {
+      "fdcId": 2646170,
+      "description": "Chicken breast, grilled, no coating, skin not eaten",
+      "dataType": "Survey (FNDDS)",
+      "foodNutrients": [
+        {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 158},
+        {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 31.8},
+        {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0},
+        {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 3.31}
+      ],
+      "foodMeasures": [
+        {"disseminationText": "1 small breast", "gramWeight": 118.0, "id": 1},
+        {"disseminationText": "1 large breast", "gramWeight": 196.0, "id": 2}
+      ]
+    },
+    {
+      "fdcId": 171077,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "dataType": "SR Legacy",
+      "foodNutrients": [
+        {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 165},
+        {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 31.02},
+        {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0},
+        {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 3.57}
+      ],
+      "foodMeasures": [
+        {"disseminationText": "1 cup, chopped or diced", "gramWeight": 140.0, "id": 3}
+      ]
+    }
+  ]
+}

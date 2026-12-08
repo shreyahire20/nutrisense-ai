@@ -1,0 +1,1138 @@
+/*
+ * Component styles (specs/NUTRI-18.md AC-2). One block per primitive in ../ui.
+ *
+ * Rules, enforced by components.test.ts:
+ *  - Every class is qualified by the element it was designed for (`button.chip`, not `.chip`).
+ *    A style cannot then leak onto an element it was never tested on – the cause of the
+ *    `.item-on` and `.seg` defects fixed in 395c6b4.
+ *  - Every block opens with `Name – <element>`, naming the primitive and its element.
+ *  - Colours come from tokens.css only.
+ *
+ * Interaction model (apple-design skill):
+ *  - Feedback on press, not release: `:active` scales to --press-scale in --dur-press (§1).
+ *  - Release and every state change ride the spring token; CSS transitions re-target from
+ *    the current value, so a reversed tap never jumps (§3, §4).
+ *  - Hover only where a pointer can hover, so touch never sticks in a hover state.
+ */
+
+/* Screen – <div> frame, <header> nav bar, <main> content, <footer> action bar ----------------- */
+div.app-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  transition: opacity var(--dur-spring) var(--ease-out);
+}
+/* Push arrives from the right, pop from the left: every screen leaves the way it came (§7).
+   Only the title travels – it carries the direction. Everything else fades in where it will
+   rest, so no tap target moves under a finger that lands during the transition.
+   @starting-style animates the first frame without @keyframes, so it stays interruptible. */
+h1.large-title,
+p.screen-subtitle {
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+@starting-style {
+  div.app-screen[data-enter="push"],
+  div.app-screen[data-enter="pop"] {
+    opacity: 0;
+  }
+  div.app-screen[data-enter="push"] h1.large-title,
+  div.app-screen[data-enter="push"] p.screen-subtitle {
+    transform: translateX(1.5rem);
+  }
+  div.app-screen[data-enter="pop"] h1.large-title,
+  div.app-screen[data-enter="pop"] p.screen-subtitle {
+    transform: translateX(-1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    div.app-screen[data-enter] h1.large-title,
+    div.app-screen[data-enter] p.screen-subtitle {
+      transform: none;
+    }
+  }
+}
+
+header.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 0.5px solid transparent;
+  transition:
+    background-color var(--dur-fade) var(--ease-out),
+    border-color var(--dur-fade) var(--ease-out);
+}
+/* Transparent over the large title; a material once content scrolls under it (§12). */
+header.navbar[data-scrolled] {
+  background: var(--material-bar);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border-bottom-color: var(--material-bar-edge);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.navbar[data-scrolled] {
+    background: var(--color-bg);
+  }
+}
+div.navbar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--tap);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+div.app-screen[data-layout="wide"] div.navbar-inner {
+  max-width: var(--content-wide);
+}
+div.navbar-leading {
+  display: flex;
+  justify-self: start;
+}
+div.navbar-trailing {
+  display: flex;
+  justify-self: end;
+}
+span.navbar-title {
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity var(--dur-fade) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring);
+}
+header.navbar[data-scrolled] span.navbar-title {
+  opacity: 1;
+  transform: none;
+}
+
+main.screen-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-8);
+}
+div.app-screen[data-layout="wide"] main.screen-content {
+  max-width: var(--content-wide);
+}
+div.app-screen[data-layout="hero"] main.screen-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 26rem;
+  padding-top: var(--space-10);
+}
+
+h1.large-title {
+  font: var(--text-large-title);
+  letter-spacing: var(--track-large-title);
+  margin: var(--space-1) 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+/* A title may end in a status icon (e.g. the success check on "Meal logged"). */
+h1.large-title > svg {
+  margin-left: 0.25rem;
+  vertical-align: -0.12em;
+  color: var(--color-accent-fill);
+  --icon-knockout: var(--color-on-accent);
+}
+span.navbar-title > svg {
+  display: none;
+}
+p.screen-subtitle {
+  font: var(--text-callout);
+  letter-spacing: var(--track-callout);
+  color: var(--color-label-secondary);
+  margin-bottom: var(--space-5);
+}
+
+footer.action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--material-bar);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border-top: 0.5px solid var(--material-bar-edge);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  footer.action-bar {
+    background: var(--color-bg);
+  }
+}
+/* Keep anything scrolled into view clear of the bar (keyboard focus, a scrolled-to button). */
+html:has(footer.action-bar) {
+  scroll-padding-bottom: 10rem;
+}
+div.action-bar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* NavBack – <button> in the nav bar's leading slot ------------------------------------------- */
+button.nav-back {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--space-2) 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  cursor: pointer;
+  transition: opacity var(--dur-fade) var(--ease-out);
+}
+/* iOS bar buttons dim on touch-down rather than scale. */
+button.nav-back:active {
+  opacity: 0.45;
+  transition-duration: 0ms;
+}
+
+/* Button – <button>, variants filled / tinted / gray / plain / destructive -------------------- */
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color var(--dur-fade) var(--ease-out),
+    opacity var(--dur-fade) var(--ease-out);
+}
+button.btn:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-press);
+}
+button.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button.btn-large {
+  min-height: var(--tap-large);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-lg);
+}
+button.btn-block {
+  width: 100%;
+}
+
+button.btn-filled {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+button.btn-filled:active:not(:disabled) {
+  background: var(--color-accent-fill-pressed);
+}
+
+button.btn-tinted {
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}
+
+button.btn-gray {
+  background: var(--color-fill);
+  color: var(--color-label);
+}
+button.btn-gray:active:not(:disabled) {
+  background: var(--color-fill-pressed);
+}
+
+button.btn-plain,
+button.btn-destructive {
+  background: transparent;
+  padding: 0 var(--space-2);
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+}
+button.btn-plain {
+  color: var(--color-accent-text);
+}
+button.btn-destructive {
+  color: var(--color-destructive);
+}
+/* Text buttons dim on press, like iOS bar buttons, instead of scaling. */
+button.btn-plain:active:not(:disabled),
+button.btn-destructive:active:not(:disabled) {
+  transform: none;
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  button.btn-filled:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent-fill) 88%, var(--color-label));
+  }
+  button.btn-tinted:hover:not(:disabled),
+  button.btn-gray:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-fill) 70%, var(--color-fill-pressed));
+  }
+  button.btn-plain:hover:not(:disabled),
+  button.btn-destructive:hover:not(:disabled) {
+    background: var(--color-fill);
+  }
+}
+
+/* IconButton – <button aria-label> with one icon --------------------------------------------- */
+button.icon-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color var(--dur-fade) var(--ease-out);
+}
+button.icon-btn[data-tone="accent"] {
+  color: var(--color-accent-text);
+}
+button.icon-btn[data-tone="destructive"] {
+  color: var(--color-destructive);
+}
+button.icon-btn:active {
+  transform: scale(0.88);
+  background: var(--color-fill-pressed);
+  transition-duration: var(--dur-press);
+}
+@media (hover: hover) {
+  button.icon-btn:hover {
+    background: var(--color-fill);
+  }
+}
+
+/* Chip – <button>, action chip or toggle chip (aria-pressed) --------------------------------- */
+button.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-label);
+  font: var(--text-subhead);
+  font-weight: 500;
+  letter-spacing: var(--track-subhead);
+  cursor: pointer;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color var(--dur-fade) var(--ease-out),
+    border-color var(--dur-fade) var(--ease-out);
+}
+button.chip:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  background: var(--color-fill-pressed);
+  transition-duration: var(--dur-press);
+}
+/* Selected: filled, bolder, and a check (rendered by Chip) – not colour alone (AC-4). */
+button.chip[aria-pressed="true"] {
+  background: var(--color-accent-fill);
+  border-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+button.chip[aria-pressed="true"]:active:not(:disabled) {
+  background: var(--color-accent-fill-pressed);
+}
+button.chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  button.chip:hover:not(:disabled):not([aria-pressed="true"]) {
+    background: var(--color-fill);
+  }
+}
+
+/* SegmentedControl – <div> track, <span> thumb, <button> or <label> segment, <input> radio ---- */
+div.segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill);
+  isolation: isolate;
+}
+span.segmented-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  z-index: 0;
+  width: calc((100% - 4px) / var(--count));
+  border-radius: calc(var(--radius-md) - 2px);
+  background: var(--color-accent-fill);
+  box-shadow: var(--shadow-thumb);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+button.segment,
+label.segment {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  color: var(--color-label);
+  font: var(--text-subhead);
+  font-weight: 500;
+  letter-spacing: var(--track-subhead);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--dur-fade) var(--ease-out),
+    opacity var(--dur-fade) var(--ease-out);
+}
+/* The thumb is the marker; weight reinforces it (AC-4). */
+button.segment[aria-pressed="true"],
+label.segment[data-selected] {
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+button.segment:active:not([aria-pressed="true"]),
+label.segment:active:not([data-selected]) {
+  opacity: 0.55;
+  transition-duration: 0ms;
+}
+label.segment:has(input.segment-input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+input.segment-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+/* ToggleRow – <button aria-pressed>, a whole-row checklist toggle ---------------------------- */
+button.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-large);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-label);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color var(--dur-fade) var(--ease-out);
+}
+button.toggle-row:active:not(:disabled) {
+  transform: scale(0.985);
+  transition-duration: var(--dur-press);
+}
+button.toggle-row[aria-pressed="true"] {
+  background: var(--color-accent-tint);
+}
+button.toggle-row:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+span.toggle-row-mark {
+  display: flex;
+  flex: none;
+  color: var(--color-field-border);
+}
+button.toggle-row[aria-pressed="true"] span.toggle-row-mark {
+  color: var(--color-accent-fill);
+  --icon-knockout: var(--color-on-accent);
+}
+/* The check lands with a spring – feedback tied to the tap that caused it (§13). */
+span.toggle-row-mark > svg {
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+@starting-style {
+  button.toggle-row[aria-pressed="true"] span.toggle-row-mark > svg {
+    transform: scale(0.6);
+  }
+}
+span.toggle-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+span.toggle-row-title {
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+}
+span.toggle-row-detail {
+  font: var(--text-subhead);
+  letter-spacing: var(--track-subhead);
+  color: var(--color-label-secondary);
+}
+
+/* ConfidenceBadge – <span data-band> ---------------------------------------------------------- */
+span.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: var(--track-caption);
+  white-space: nowrap;
+}
+span.badge[data-band="high"] {
+  background: var(--color-high-bg);
+  color: var(--color-high-text);
+}
+span.badge[data-band="medium"] {
+  background: var(--color-medium-bg);
+  color: var(--color-medium-text);
+}
+span.badge[data-band="low"] {
+  background: var(--color-low-bg);
+  color: var(--color-low-text);
+}
+span.badge[data-band="user"] {
+  background: var(--color-user-bg);
+  color: var(--color-user-text);
+}
+
+/* Notice – <p data-tone>, info / warning / error ---------------------------------------------- */
+p.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font: var(--text-subhead);
+  letter-spacing: var(--track-subhead);
+}
+p.notice > svg {
+  flex: none;
+  margin-top: 1px;
+}
+p.notice[data-tone="info"] {
+  background: var(--color-fill);
+  color: var(--color-label-secondary);
+}
+p.notice[data-tone="warning"] {
+  background: var(--color-medium-bg);
+  color: var(--color-medium-text);
+}
+p.notice[data-tone="error"] {
+  background: var(--color-low-bg);
+  color: var(--color-low-text);
+}
+
+/* Card – <section>, <div>, <li> or <article> ----------------------------------------------------- */
+section.card,
+div.card,
+li.card,
+article.card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+section.card[data-muted],
+div.card[data-muted],
+li.card[data-muted],
+article.card[data-muted] {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--color-surface) 55%, var(--color-bg));
+}
+
+/* ListGroup – <section>, <h2> header, <ul> rows, <p> footer ----------------------------------- */
+section.list-section {
+  margin-top: var(--space-6);
+}
+h2.list-header {
+  margin: 0 var(--space-4) var(--space-2);
+  font: var(--text-footnote);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-label-secondary);
+}
+ul.list-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+p.list-footer {
+  margin: var(--space-2) var(--space-4) 0;
+  font: var(--text-footnote);
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+}
+
+/* ListRow – <li>, holding a <button> (navigation) or a <div> (static) ------------------------- */
+li.list-row {
+  position: relative;
+}
+/* iOS separators are inset to where the text starts, never full-bleed. */
+li.list-row + li.list-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--space-4);
+  border-top: 0.5px solid var(--color-separator);
+}
+li.list-row:has(span.list-row-icon) + li.list-row::before {
+  left: calc(var(--space-4) + 1.875rem + var(--space-3));
+}
+button.list-row-button,
+div.list-row-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-label);
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  text-align: left;
+}
+button.list-row-button {
+  cursor: pointer;
+  transition: background-color var(--dur-fade) var(--ease-out);
+}
+/* Row highlight lands on touch-down, instantly, and fades out on release (§1). */
+button.list-row-button:active {
+  background: var(--color-fill-pressed);
+  transition-duration: 0ms;
+}
+@media (hover: hover) {
+  button.list-row-button:hover {
+    background: var(--color-fill);
+  }
+}
+button.list-row-button:focus-visible {
+  outline-offset: -3px;
+}
+span.list-row-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.4375rem;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+span.list-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+span.list-row-detail {
+  font: var(--text-subhead);
+  letter-spacing: var(--track-subhead);
+  color: var(--color-label-secondary);
+}
+span.list-row-trailing {
+  flex: none;
+  color: var(--color-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+span.list-row-chevron {
+  display: flex;
+  flex: none;
+  color: var(--color-label-secondary);
+}
+
+/* EmptyState – <div> with an icon <span> and title/message <p> -------------------------------- */
+div.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+span.empty-state-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-fill);
+  color: var(--color-label-secondary);
+}
+p.empty-state-title {
+  font: var(--text-title3);
+  letter-spacing: var(--track-title3);
+}
+p.empty-state-message {
+  max-width: 30ch;
+  margin-bottom: var(--space-2);
+  font: var(--text-subhead);
+  letter-spacing: var(--track-subhead);
+  color: var(--color-label-secondary);
+}
+
+/* Loading – <p aria-live> with a <span> spinner ------------------------------------------------ */
+p.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  font: var(--text-subhead);
+  letter-spacing: var(--track-subhead);
+  color: var(--color-label-secondary);
+}
+span.spinner {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2.5px solid var(--color-fill);
+  border-top-color: var(--color-accent-text);
+  border-radius: 50%;
+  animation: spinner-turn 0.8s linear infinite;
+}
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  span.spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Text – <p> or <span data-variant>, the type styles for running text ------------------------- */
+p.text,
+span.text {
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  color: var(--color-label);
+}
+p.text[data-variant="secondary"],
+span.text[data-variant="secondary"] {
+  color: var(--color-label-secondary);
+}
+p.text[data-variant="footnote"],
+span.text[data-variant="footnote"] {
+  font: var(--text-footnote);
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+}
+p.text[data-variant="headline"],
+span.text[data-variant="headline"] {
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+}
+p.text[data-variant="caption"],
+span.text[data-variant="caption"] {
+  font: var(--text-caption);
+  letter-spacing: var(--track-caption);
+  color: var(--color-label-secondary);
+}
+
+/* PdfPreview – <iframe> ----------------------------------------------------------------------- */
+iframe.pdf-preview {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  min-height: 22rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 52rem) {
+  iframe.pdf-preview {
+    height: calc(100dvh - 8rem);
+  }
+}
+
+/* Photo – <img>, the meal photo preview ------------------------------------------------------- */
+img.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  background: var(--color-fill);
+}
+
+/* Field – <label> wrapping a <span> label and an <input>; Input and Select share the box ------ */
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+span.field-label {
+  padding-left: 2px;
+  font: var(--text-footnote);
+  font-weight: 600;
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+}
+input.field-input,
+select.field-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-label);
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  transition:
+    border-color var(--dur-fade) var(--ease-out),
+    box-shadow var(--dur-fade) var(--ease-out);
+}
+input.field-input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+input.field-input:focus,
+select.field-input:focus {
+  border-color: var(--color-accent-text);
+}
+
+/* Checkbox – <label> around a hidden native <input type=checkbox>, a <span> mark and label --- */
+label.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: var(--tap);
+  cursor: pointer;
+  user-select: none;
+}
+input.check-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+span.check-mark {
+  display: flex;
+  flex: none;
+  color: var(--color-field-border);
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+label.check:active span.check-mark {
+  transform: scale(0.88);
+  transition-duration: var(--dur-press);
+}
+label.check:has(input.check-input:checked) span.check-mark {
+  color: var(--color-accent-fill);
+  --icon-knockout: var(--color-on-accent);
+}
+label.check:has(input.check-input:focus-visible) span.check-mark {
+  border-radius: 50%;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+span.check-label {
+  min-width: 0;
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+  overflow-wrap: anywhere;
+}
+
+/* UploadTarget – <label> for a visually hidden file <input> ----------------------------------- */
+label.upload-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 13rem;
+  padding: var(--space-6);
+  border: 2px dashed var(--color-field-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    border-color var(--dur-fade) var(--ease-out),
+    background-color var(--dur-fade) var(--ease-out);
+}
+label.upload-target:active {
+  transform: scale(0.98);
+  background: var(--color-fill);
+  transition-duration: var(--dur-press);
+}
+label.upload-target:has(+ input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  label.upload-target:hover {
+    border-color: var(--color-accent-text);
+  }
+}
+span.upload-target-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-1);
+  border-radius: 50%;
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}
+span.upload-target-title {
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+  color: var(--color-accent-text);
+}
+span.upload-target-hint {
+  font: var(--text-footnote);
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+}
+
+/* AppIcon – <span>, the leaf mark in an app-icon tile ---------------------------------------- */
+span.app-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-4);
+  border-radius: 1.125rem;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-raised);
+}
+
+/* StatValue – <div> holding <span> label, figure, value and unit ------------------------------ */
+div.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+span.stat-label {
+  font: var(--text-footnote);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-label-secondary);
+}
+span.stat-value {
+  font: var(--text-numeral);
+  letter-spacing: var(--track-numeral);
+  font-variant-numeric: tabular-nums;
+}
+span.stat-unit {
+  font: var(--text-title3);
+  letter-spacing: var(--track-title3);
+  color: var(--color-label-secondary);
+}
+
+/* MacroBar – <div role=img> of <span> segments, and a <div> legend of <span> keys ------------- */
+div.macro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+div.macro-bar {
+  display: flex;
+  gap: 2px;                            /* surface gap between fills (dataviz marks spec) */
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-fill);
+  overflow: hidden;
+}
+span.macro-segment {
+  flex-basis: 0;
+  min-width: 4px;
+  transition: flex-grow var(--dur-spring) var(--ease-spring);
+}
+span.macro-segment[data-macro="protein"],
+span.macro-key[data-macro="protein"] span.macro-swatch {
+  background: var(--color-protein);
+}
+span.macro-segment[data-macro="carbs"],
+span.macro-key[data-macro="carbs"] span.macro-swatch {
+  background: var(--color-carbs);
+}
+span.macro-segment[data-macro="fat"],
+span.macro-key[data-macro="fat"] span.macro-swatch {
+  background: var(--color-fat);
+}
+div.macro-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+span.macro-key {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "swatch name"
+    ".      grams"
+    ".      share";
+  column-gap: var(--space-2);
+  align-items: center;
+}
+span.macro-swatch {
+  grid-area: swatch;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+}
+span.macro-name {
+  grid-area: name;
+  font: var(--text-footnote);
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+}
+span.macro-grams {
+  grid-area: grams;
+  font: var(--text-headline);
+  letter-spacing: var(--track-headline);
+  font-variant-numeric: tabular-nums;
+}
+span.macro-share {
+  grid-area: share;
+  font: var(--text-footnote);
+  letter-spacing: var(--track-footnote);
+  color: var(--color-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* WeekChart – <div> of <div> day columns, each with <span> tip, track, bar and label ---------- */
+div.week-chart {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  height: 10rem;
+  padding-top: var(--space-6);
+}
+div.week-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+span.week-track {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  border-bottom: 1px solid var(--color-separator);
+}
+/* 4 px rounded data end, anchored square to the baseline (dataviz marks spec). */
+span.week-bar {
+  width: min(100%, 1.75rem);
+  height: calc(var(--fill) * 100%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-accent-fill);
+  transition: height var(--dur-spring) var(--ease-spring);
+}
+@starting-style {
+  span.week-bar {
+    height: 0;
+  }
+}
+span.week-label {
+  font: var(--text-caption);
+  color: var(--color-label-secondary);
+}
+div.week-day[data-today] span.week-label {
+  color: var(--color-label);
+  font-weight: 700;
+}
+/* Hover the whole column – a target bigger than the mark (dataviz interaction spec). */
+span.week-tip {
+  position: absolute;
+  top: calc(-1 * var(--space-6));
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-label);
+  color: var(--color-bg);
+  font: var(--text-caption);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fade) var(--ease-out);
+}
+div.week-day:hover span.week-tip,
+div.week-day[data-peak] span.week-tip {
+  opacity: 1;
+}
+/* The peak's permanent label is quiet text, not a tooltip chip. */
+div.week-day[data-peak]:not(:hover) span.week-tip {
+  background: transparent;
+  color: var(--color-label-secondary);
+}
+
+/* ProgressBar – <div role=progressbar> with a <span> fill ------------------------------------- */
+div.progress {
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-fill);
+  overflow: hidden;
+}
+span.progress-fill {
+  display: block;
+  width: calc(var(--fill) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-fill);
+  transition: width var(--dur-spring) var(--ease-spring);
+}

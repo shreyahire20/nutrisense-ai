@@ -1,0 +1,966 @@
+{
+  "kind": "meals",
+  "cases": [
+    {
+      "id": "meal-01",
+      "file": "meal-01.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "apple"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-02",
+      "file": "meal-02.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "apple"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-03",
+      "file": "meal-03.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "white rice"
+        ],
+        "synonyms": {
+          "white rice": [
+            "rice",
+            "steamed rice"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-04",
+      "file": "meal-04.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "pancakes"
+        ],
+        "synonyms": {
+          "pancakes": [
+            "pancake"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-05",
+      "file": "meal-05.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "margherita pizza"
+        ],
+        "synonyms": {
+          "margherita pizza": [
+            "pizza"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-06",
+      "file": "meal-06.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "margherita pizza"
+        ],
+        "synonyms": {
+          "margherita pizza": [
+            "pizza",
+            "neapolitan pizza"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-07",
+      "file": "meal-07.jpg",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "expected": {
+        "foods": [
+          "hamburger"
+        ],
+        "synonyms": {
+          "hamburger": [
+            "burger",
+            "cheeseburger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-08",
+      "file": "meal-08.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "hamburger"
+        ],
+        "synonyms": {
+          "hamburger": [
+            "burger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-09",
+      "file": "meal-09.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "caesar salad"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-10",
+      "file": "meal-10.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "oatmeal"
+        ],
+        "synonyms": {
+          "oatmeal": [
+            "porridge",
+            "oats"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-11",
+      "file": "meal-11.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "croissant"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-12",
+      "file": "meal-12.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "croissant sandwich"
+        ],
+        "synonyms": {
+          "croissant sandwich": [
+            "croissant"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-13",
+      "file": "meal-13.jpg",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "expected": {
+        "foods": [
+          "tomato soup"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-14",
+      "file": "meal-14.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "hummus"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-15",
+      "file": "meal-15.jpg",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "expected": {
+        "foods": [
+          "omelette"
+        ],
+        "synonyms": {
+          "omelette": [
+            "omelet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-16",
+      "file": "meal-16.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "quinoa salad"
+        ],
+        "synonyms": {
+          "quinoa salad": [
+            "quinoa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-17",
+      "file": "meal-17.jpg",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "potato salad"
+        ],
+        "synonyms": {}
+      }
+    },
+    {
+      "id": "meal-18",
+      "file": "meal-18.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "quinoa",
+          "dried apricots"
+        ],
+        "synonyms": {
+          "dried apricots": [
+            "apricot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-19",
+      "file": "meal-19.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "spaghetti bolognese",
+          "peas"
+        ],
+        "synonyms": {
+          "spaghetti bolognese": [
+            "spaghetti",
+            "pasta bolognese"
+          ],
+          "peas": [
+            "green peas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-20",
+      "file": "meal-20.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "spaghetti bolognese",
+          "broccoli",
+          "peas"
+        ],
+        "synonyms": {
+          "spaghetti bolognese": [
+            "spaghetti",
+            "pasta bolognese"
+          ],
+          "peas": [
+            "green peas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-21",
+      "file": "meal-21.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "fried egg",
+          "french fries"
+        ],
+        "synonyms": {
+          "french fries": [
+            "fries",
+            "chips"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-22",
+      "file": "meal-22.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "masala dosa",
+          "coconut chutney",
+          "sambar"
+        ],
+        "synonyms": {
+          "masala dosa": [
+            "dosa"
+          ],
+          "coconut chutney": [
+            "chutney"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-23",
+      "file": "meal-23.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "masala dosa",
+          "vada",
+          "chutney"
+        ],
+        "synonyms": {
+          "masala dosa": [
+            "dosa"
+          ],
+          "vada": [
+            "medu vada"
+          ],
+          "chutney": [
+            "sambar"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-24",
+      "file": "meal-24.jpg",
+      "tags": [
+        "multi_item",
+        "degraded"
+      ],
+      "expected": {
+        "foods": [
+          "samosa",
+          "potato chips",
+          "sandwich",
+          "cake"
+        ],
+        "synonyms": {
+          "potato chips": [
+            "crisps"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-25",
+      "file": "meal-25.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "couscous",
+          "meat stew"
+        ],
+        "synonyms": {
+          "meat stew": [
+            "stew",
+            "meat sauce",
+            "curry"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-26",
+      "file": "meal-26.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "omelette",
+          "sausage",
+          "green salad",
+          "tomato",
+          "broccoli"
+        ],
+        "synonyms": {
+          "omelette": [
+            "omelet"
+          ],
+          "green salad": [
+            "lettuce",
+            "salad"
+          ],
+          "tomato": [
+            "cherry tomato"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-27",
+      "file": "meal-27.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "hummus",
+          "pita bread",
+          "chopped salad",
+          "ground beef"
+        ],
+        "synonyms": {
+          "pita bread": [
+            "pita",
+            "flatbread"
+          ],
+          "chopped salad": [
+            "israeli salad",
+            "cucumber tomato salad",
+            "tomato cucumber salad",
+            "tomato and cucumber salad",
+            "cucumber and tomato salad"
+          ],
+          "ground beef": [
+            "minced beef",
+            "beef",
+            "ground meat",
+            "minced meat"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-28",
+      "file": "meal-28.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "okra",
+          "chapati",
+          "dal",
+          "white rice"
+        ],
+        "synonyms": {
+          "okra": [
+            "bhindi"
+          ],
+          "chapati": [
+            "roti",
+            "paratha"
+          ],
+          "dal": [
+            "daal"
+          ],
+          "white rice": [
+            "rice"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-29",
+      "file": "meal-29.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "white rice",
+          "dal",
+          "curry",
+          "papad"
+        ],
+        "synonyms": {
+          "white rice": [
+            "rice"
+          ],
+          "dal": [
+            "daal",
+            "lentil soup",
+            "sambar"
+          ],
+          "papad": [
+            "papadum",
+            "poppadom",
+            "pappadam"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-30",
+      "file": "meal-30.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "roast beef",
+          "yorkshire pudding",
+          "roast potatoes",
+          "broccoli"
+        ],
+        "synonyms": {
+          "roast beef": [
+            "beef"
+          ],
+          "roast potatoes": [
+            "potato",
+            "potatoes"
+          ],
+          "broccoli": [
+            "cabbage"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-31",
+      "file": "meal-31.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "roast meat",
+          "yorkshire pudding",
+          "carrots",
+          "mashed potatoes",
+          "greens"
+        ],
+        "synonyms": {
+          "roast meat": [
+            "roast pork",
+            "roast beef",
+            "roast turkey",
+            "pork",
+            "beef",
+            "turkey"
+          ],
+          "carrots": [
+            "carrot"
+          ],
+          "mashed potatoes": [
+            "mashed potato"
+          ],
+          "greens": [
+            "cabbage",
+            "kale",
+            "broccoli"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-32",
+      "file": "meal-32.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "schnitzel",
+          "baked potatoes",
+          "chopped salad"
+        ],
+        "synonyms": {
+          "schnitzel": [
+            "breaded chicken",
+            "breaded cutlet",
+            "chicken cutlet"
+          ],
+          "baked potatoes": [
+            "potatoes",
+            "roasted potatoes"
+          ],
+          "chopped salad": [
+            "israeli salad",
+            "cucumber tomato salad",
+            "tomato cucumber salad",
+            "tomato and cucumber salad",
+            "cucumber and tomato salad"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-33",
+      "file": "meal-33.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "grapes",
+          "strawberry",
+          "sandwich",
+          "cookies",
+          "cucumber",
+          "carrots"
+        ],
+        "synonyms": {
+          "grapes": [
+            "grape"
+          ],
+          "strawberry": [
+            "strawberries"
+          ],
+          "cookies": [
+            "cookie",
+            "muffin"
+          ],
+          "carrots": [
+            "carrot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-34",
+      "file": "meal-34.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "bacon",
+          "fried egg",
+          "toast"
+        ],
+        "synonyms": {
+          "toast": [
+            "bread"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-35",
+      "file": "meal-35.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "bacon",
+          "poached egg",
+          "mushrooms",
+          "toast"
+        ],
+        "synonyms": {
+          "bacon": [
+            "ham"
+          ],
+          "mushrooms": [
+            "mushroom"
+          ],
+          "toast": [
+            "bread"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-36",
+      "file": "meal-36.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "chicken curry",
+          "white rice",
+          "bell peppers"
+        ],
+        "synonyms": {
+          "chicken curry": [
+            "curry chicken",
+            "curried chicken"
+          ],
+          "white rice": [
+            "rice"
+          ],
+          "bell peppers": [
+            "bell pepper"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-37",
+      "file": "meal-37.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "lamb chops",
+          "rice",
+          "grilled vegetables"
+        ],
+        "synonyms": {
+          "lamb chops": [
+            "lamb chop",
+            "lamb"
+          ],
+          "grilled vegetables": [
+            "roasted vegetables",
+            "zucchini",
+            "courgette"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-38",
+      "file": "meal-38.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "rack of lamb",
+          "potato gratin",
+          "ratatouille"
+        ],
+        "synonyms": {
+          "rack of lamb": [
+            "lamb"
+          ],
+          "potato gratin": [
+            "gratin"
+          ],
+          "ratatouille": [
+            "vegetables"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-39",
+      "file": "meal-39.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "sausages",
+          "mashed potatoes",
+          "peas",
+          "fried onions"
+        ],
+        "synonyms": {
+          "sausages": [
+            "sausage"
+          ],
+          "mashed potatoes": [
+            "mashed potato"
+          ],
+          "peas": [
+            "green peas"
+          ],
+          "fried onions": [
+            "onion",
+            "onions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-40",
+      "file": "meal-40.jpg",
+      "tags": [
+        "multi_item",
+        "degraded"
+      ],
+      "expected": {
+        "foods": [
+          "sausages",
+          "peas",
+          "mashed potatoes",
+          "yorkshire pudding"
+        ],
+        "synonyms": {
+          "sausages": [
+            "sausage"
+          ],
+          "peas": [
+            "green peas"
+          ],
+          "mashed potatoes": [
+            "mashed potato"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-41",
+      "file": "meal-41.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "bhature",
+          "chole",
+          "onion",
+          "green chili"
+        ],
+        "synonyms": {
+          "bhature": [
+            "bhatura",
+            "puri",
+            "poori"
+          ],
+          "chole": [
+            "chana masala",
+            "chickpea curry"
+          ],
+          "green chili": [
+            "green chilli",
+            "chili pepper",
+            "green chilies"
+          ]
+        }
+      }
+    },
+    {
+      "id": "meal-42",
+      "file": "meal-42.jpg",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "expected": {
+        "foods": [
+          "maki rolls",
+          "salmon sashimi",
+          "tuna sashimi",
+          "nigiri"
+        ],
+        "synonyms": {
+          "maki rolls": [
+            "maki",
+            "sushi roll"
+          ],
+          "salmon sashimi": [
+            "salmon"
+          ],
+          "tuna sashimi": [
+            "tuna"
+          ]
+        }
+      }
+    }
+  ]
+}

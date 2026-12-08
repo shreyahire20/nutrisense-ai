@@ -1,0 +1,20 @@
+# Production image for the SPA (specs/NUTRI-17.md AC-5): a static build served by Caddy, which
+# also terminates TLS and reverse-proxies /api to the API container so the two share an origin.
+#
+# The development Dockerfile runs the Vite dev server; this one must not.
+
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+# Vite inlines this at build time, so it is a build argument rather than a runtime variable.
+# Empty means "same origin", which is what Caddy's /api proxy below gives us.
+ARG VITE_API_URL=""
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY --from=build /app/dist /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+EXPOSE 80 443

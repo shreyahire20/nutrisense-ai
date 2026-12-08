@@ -1,0 +1,19 @@
+{
+  "test": "US-01",
+  "requirement": "NFR-08",
+  "browser": "webkit",
+  "runs": 5,
+  "taps_per_run": 4,
+  "timings_s": [
+    0.18,
+    0.17,
+    0.16,
+    0.17,
+    0.16
+  ],
+  "median_s": 0.17,
+  "worst_s": 0.18,
+  "budget_s": 15,
+  "note": "Interface time only; the Gemini round trip is stubbed here and measured by AI-01. Add the two to compare against NFR-08's 15 s end to end.",
+  "recorded_at": "2026-09-23T19:05:31.206Z"
+}

@@ -1,0 +1,31 @@
+# Serves the built SPA and proxies the API, so the browser sees one origin (NFR-06: no CORS
+# surface in deployment). Caddy obtains and renews a TLS certificate for PUBLIC_HOSTNAME
+# automatically, provided the hostname resolves to this machine and ports 80/443 are reachable.
+
+{$PUBLIC_HOSTNAME} {
+	encode gzip
+
+	# Everything the API owns, forwarded untouched.
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle /health {
+		reverse_proxy api:8000
+	}
+
+	# Everything else is the SPA. try_files sends unknown paths to index.html so client-side
+	# navigation survives a refresh.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		# Modest hardening; the app stores health data, so caching and framing matter.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

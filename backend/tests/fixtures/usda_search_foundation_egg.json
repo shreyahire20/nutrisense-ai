@@ -1,0 +1,20 @@
+{
+  "totalHits": 1,
+  "foods": [
+    {
+      "fdcId": 748967,
+      "description": "Eggs, Grade A, Large, egg whole",
+      "dataType": "Foundation",
+      "foodNutrients": [
+        {"nutrientId": 2048, "nutrientName": "Energy (Atwater Specific Factors)", "unitName": "KCAL", "value": 148},
+        {"nutrientId": 2047, "nutrientName": "Energy (Atwater General Factors)", "unitName": "KCAL", "value": 143},
+        {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 12.4},
+        {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.96},
+        {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 9.96}
+      ],
+      "foodMeasures": [
+        {"disseminationText": "1 egg", "gramWeight": 50.3, "id": 9}
+      ]
+    }
+  ]
+}

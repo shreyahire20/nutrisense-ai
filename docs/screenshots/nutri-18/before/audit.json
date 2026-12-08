@@ -1,0 +1,272 @@
+[
+  {
+    "screen": "login",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "login",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "login",
+    "kind": "small-target",
+    "detail": "button \"New here? Create an account\" 218×34"
+  },
+  {
+    "screen": "login-error",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "login-error",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "login-error",
+    "kind": "small-target",
+    "detail": "button \"New here? Create an account\" 218×34"
+  },
+  {
+    "screen": "signup",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "signup",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "signup",
+    "kind": "small-target",
+    "detail": "input \"\" 335×42"
+  },
+  {
+    "screen": "signup",
+    "kind": "small-target",
+    "detail": "button \"Already have an account? Log in\" 239×34"
+  },
+  {
+    "screen": "home-no-plan",
+    "kind": "small-target",
+    "detail": "button \"Log out\" 56×34"
+  },
+  {
+    "screen": "checklist-no-plan",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "history-empty",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "dashboard-empty",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "meal-upload",
+    "kind": "small-target",
+    "detail": "button \"Cancel\" 51×34"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "button \"Retake\" 51×34"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"grilled chicken\" 142×22"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Small\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Medium\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Large\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "button \"Remove\" 51×32"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"white rice\" 106×22"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Small\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Medium\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "label \"Large\" 96×42"
+  },
+  {
+    "screen": "meal-review",
+    "kind": "small-target",
+    "detail": "button \"Remove\" 51×32"
+  },
+  {
+    "screen": "meal-logged",
+    "kind": "small-target",
+    "detail": "button \"Done\" 335×34"
+  },
+  {
+    "screen": "plan-upload",
+    "kind": "small-target",
+    "detail": "button \"Cancel\" 51×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "horizontal-scroll",
+    "detail": "197px too wide"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Meal name\" 207×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Time\" 207×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Item\" 121×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove item oats 60 g\" 59×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove slot Breakfast\" 91×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Meal name\" 207×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Time\" 207×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Item\" 121×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove item grilled chicken 150 g\" 59×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove slot Lunch\" 91×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Target name\" 184×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Target value\" 101×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Unit\" 101×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove target calories\" 59×34"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "input \"Restriction\" 193×36"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "select \"Kind\" 92×38"
+  },
+  {
+    "screen": "plan-review",
+    "kind": "small-target",
+    "detail": "button \"Remove restriction no peanuts\" 59×34"
+  },
+  {
+    "screen": "home",
+    "kind": "small-target",
+    "detail": "button \"Log out\" 56×34"
+  },
+  {
+    "screen": "checklist",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "history",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "dashboard-today",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "dashboard-week",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "history-error",
+    "kind": "small-target",
+    "detail": "button \"Back\" 37×34"
+  },
+  {
+    "screen": "meal-upload-error",
+    "kind": "small-target",
+    "detail": "button \"Cancel\" 51×34"
+  }
+]

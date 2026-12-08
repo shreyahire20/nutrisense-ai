@@ -1,0 +1,28 @@
+{
+  "totalHits": 2,
+  "foods": [
+    {
+      "fdcId": 1,
+      "description": "Mystery food without fat",
+      "dataType": "SR Legacy",
+      "foodNutrients": [
+        {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 100},
+        {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 5},
+        {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 10}
+      ],
+      "foodMeasures": []
+    },
+    {
+      "fdcId": 2,
+      "description": "Complete food, no measures",
+      "dataType": "SR Legacy",
+      "foodNutrients": [
+        {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 200},
+        {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 10},
+        {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 20},
+        {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 8}
+      ],
+      "foodMeasures": []
+    }
+  ]
+}

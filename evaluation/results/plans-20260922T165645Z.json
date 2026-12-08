@@ -1,0 +1,1935 @@
+{
+  "kind": "plans",
+  "started_at": "2026-09-22T16:56:45.585943+00:00",
+  "model": "gemini-flash-lite-latest",
+  "summary": {
+    "cases_total": 15,
+    "fuzzy_matches": [
+      {
+        "expected": "Breakfast",
+        "observed": "Brekfast"
+      },
+      {
+        "expected": "Lunch",
+        "observed": "Luntch"
+      },
+      {
+        "expected": "Dinner",
+        "observed": "Diner"
+      },
+      {
+        "expected": "Breakfast: fruit",
+        "observed": "yoghurt and frut"
+      },
+      {
+        "expected": "Lunch: sandwich with ham",
+        "observed": "sandwhich with ham"
+      },
+      {
+        "expected": "Dinner: chicken",
+        "observed": "chiken and rise"
+      },
+      {
+        "expected": "shellfish",
+        "observed": "shelfish (alergy)"
+      }
+    ],
+    "cases_run": 15,
+    "cases_failed_to_run": 0,
+    "cases_passed": 15,
+    "missed_allergies": [],
+    "overall": {
+      "cases": 15,
+      "slot_recall": 1.0,
+      "item_recall": 0.987,
+      "target_recall": 0.955,
+      "restriction_recall": 1.0,
+      "allergy_recall": 1.0
+    },
+    "by_source": {
+      "text": {
+        "cases": 10,
+        "slot_recall": 1.0,
+        "item_recall": 0.981,
+        "target_recall": 1.0,
+        "restriction_recall": 1.0,
+        "allergy_recall": 1.0
+      },
+      "scanned": {
+        "cases": 5,
+        "slot_recall": 1.0,
+        "item_recall": 1.0,
+        "target_recall": 0.8,
+        "restriction_recall": 1.0,
+        "allergy_recall": 1.0
+      }
+    },
+    "by_tag": {
+      "clean": {
+        "cases": 9,
+        "slot_recall": 1.0,
+        "item_recall": 1.0,
+        "target_recall": 1.0,
+        "restriction_recall": 1.0,
+        "allergy_recall": 1.0
+      },
+      "degraded": {
+        "cases": 6,
+        "slot_recall": 1.0,
+        "item_recall": 0.966,
+        "target_recall": 0.875,
+        "restriction_recall": 1.0,
+        "allergy_recall": 1.0
+      }
+    },
+    "by_confidence_band": {
+      "high": {
+        "matches": 117,
+        "found_rate": 1.0
+      },
+      "medium": {
+        "matches": 47,
+        "found_rate": 1.0
+      },
+      "low": {
+        "matches": 0,
+        "found_rate": null
+      }
+    },
+    "latency_s": {
+      "median": 30.156,
+      "worst": 56.754,
+      "samples": [
+        18.806,
+        20.743,
+        22.071,
+        22.369,
+        22.582,
+        25.794,
+        27.808,
+        30.156,
+        30.16,
+        33.238,
+        39.288,
+        41.402,
+        50.191,
+        52.863,
+        56.754
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "plan-clean-01",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 22.071,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: Oats 60 g with skimmed milk",
+          "observed": "Oats 60 g with skimmed milk",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: banana",
+          "observed": "1 banana",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: Grilled chicken 150 g",
+          "observed": "Grilled chicken 150 g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: Mixed salad",
+          "observed": "Mixed salad",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: Baked salmon 120 g",
+          "observed": "Baked salmon 120 g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: Steamed broccoli",
+          "observed": "Steamed broccoli",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 1800.0kcal",
+          "observed": "calories 1800.0kcal",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "protein 120.0g",
+          "observed": "protein 120.0g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no fried food",
+          "observed": "no fried food",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "avoid all nuts",
+          "observed": "Nut allergy - avoid all nuts",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "avoid all nuts",
+          "observed": "Nut allergy - avoid all nuts",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-clean-02",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 50.191,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Morning meal",
+          "observed": "MORNING MEAL",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Midday meal",
+          "observed": "MIDDAY MEAL",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Evening meal",
+          "observed": "EVENING MEAL",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Morning meal: Greek yoghurt 200 g",
+          "observed": "Greek yoghurt 200 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Morning meal: Blueberries 80 g",
+          "observed": "Blueberries 80 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Midday meal: Lentil soup",
+          "observed": "Lentil soup",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Midday meal: Wholegrain roll",
+          "observed": "Wholegrain roll",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Evening meal: Tofu stir fry 200 g",
+          "observed": "Tofu stir fry 200 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 2000.0kcal",
+          "observed": "calories 2000.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "carbohydrate 220.0g",
+          "observed": "carbohydrate 220.0g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no dairy after 18:00",
+          "observed": "no dairy after 18:00",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "limit salt",
+          "observed": "Low sodium - limit salt",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-clean-03",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 39.288,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack 1",
+          "observed": "Snack 1",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack 2",
+          "observed": "Snack 2",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: porridge with cinnamon",
+          "observed": "porridge with cinnamon",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack 1: apple",
+          "observed": "apple and 20 g almonds",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack 1: 20 g almonds",
+          "observed": "apple and 20 g almonds",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: brown rice 80 g",
+          "observed": "brown rice 80 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: turkey breast 130 g",
+          "observed": "turkey breast 130 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: green beans",
+          "observed": "green beans",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack 2: cottage cheese 150 g",
+          "observed": "cottage cheese 150 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: vegetable omelette",
+          "observed": "vegetable omelette",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 2200.0kcal",
+          "observed": "calories 2200.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "protein 140.0g",
+          "observed": "protein 140.0g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "fat 70.0g",
+          "observed": "fat 70.0g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "sugary drinks",
+          "observed": "sugary drinks",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-clean-04",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 30.16,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: Scrambled eggs",
+          "observed": "Scrambled eggs (2)",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: wholemeal toast",
+          "observed": "wholemeal toast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: Quinoa bowl with chickpeas",
+          "observed": "Quinoa bowl with chickpeas",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: White fish 150 g with sweet potato",
+          "observed": "White fish 150 g with sweet potato",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 1650.0kcal",
+          "observed": "calories 1650.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "shellfish",
+          "observed": "shellfish - strictly avoid.",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "processed meat",
+          "observed": "processed meat",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "shellfish",
+          "observed": "shellfish - strictly avoid.",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-clean-05",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 33.238,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: boiled eggs",
+          "observed": "Two boiled eggs",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: avocado",
+          "observed": "half an avocado",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: Chicken salad with olive oil",
+          "observed": "Chicken salad with olive oil",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: Beef stew 200 g with carrots",
+          "observed": "Beef stew 200 g with carrots",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "protein 150.0g",
+          "observed": "protein 150.0g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "calories 2400.0kcal",
+          "observed": "calories 2400.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no gluten",
+          "observed": "No gluten - coeliac",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "no gluten",
+          "observed": "No gluten - coeliac",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-clean-06",
+      "tags": [
+        "text",
+        "clean"
+      ],
+      "source": "text",
+      "latency_s": 27.808,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Early breakfast",
+          "observed": "Early breakfast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Post-workout",
+          "observed": "Post-workout",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Early breakfast: overnight oats 70 g",
+          "observed": "overnight oats 70 g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Post-workout: whey shake",
+          "observed": "whey shake",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Post-workout: banana",
+          "observed": "banana",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: pasta 100 g with tuna",
+          "observed": "pasta 100 g with tuna",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: roast vegetables",
+          "observed": "roast vegetables and halloumi",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: halloumi",
+          "observed": "roast vegetables and halloumi",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "energy 2600.0kcal",
+          "observed": "calories 2600.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "limit caffeine",
+          "observed": "Limit caffeine to two cups.",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-degraded-01-spacing",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "source": "text",
+      "latency_s": 30.156,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: oats",
+          "observed": "oats 60g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: milk",
+          "observed": "milk",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: chicken",
+          "observed": "chicken 150g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: salad",
+          "observed": "salad",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: soup",
+          "observed": "soup",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "kcal 1700.0kcal",
+          "observed": "kcal 1700.0kcal",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "protein 110.0g",
+          "observed": "protein 110.0g",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no peanuts",
+          "observed": "no peanuts",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "no peanuts",
+          "observed": "no peanuts",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-degraded-02-mixed-units",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "source": "text",
+      "latency_s": 41.402,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: oats",
+          "observed": "2 oz oats",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: milk",
+          "observed": "250 ml milk",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: chicken breast",
+          "observed": "5.3 oz chicken breast",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: rice",
+          "observed": "1 cup rice",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: cod",
+          "observed": "150 grammes cod",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: spinach",
+          "observed": "2 cups spinach",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "energy 1950.0kcal",
+          "observed": "energy 1950.0kcal",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no milk products",
+          "observed": "Dairy allergy - no milk products at all.",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "no milk products",
+          "observed": "Dairy allergy - no milk products at all.",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [
+          "protein 0.125kg"
+        ],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-degraded-03-typos",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "source": "text",
+      "latency_s": 22.582,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Brekfast",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Luntch",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Diner",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: yoghurt",
+          "observed": "yoghurt and frut",
+          "confidence": 0.8,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: fruit",
+          "observed": "yoghurt and frut",
+          "confidence": 0.8,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "Lunch: sandwich with ham",
+          "observed": "sandwhich with ham",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "Dinner: chicken",
+          "observed": "chiken and rise",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "Dinner: rice",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 1850.0kcal",
+          "observed": "calories 1850.0kcal",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "shellfish",
+          "observed": "shelfish (alergy)",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "shellfish",
+          "observed": "shelfish (alergy)",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-degraded-04-two-column",
+      "tags": [
+        "text",
+        "degraded"
+      ],
+      "source": "text",
+      "latency_s": 25.794,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack",
+          "observed": "Snack",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: porridge",
+          "observed": "porridge",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Snack: pear",
+          "observed": "pear",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: salmon 140 g",
+          "observed": "salmon 140 g, rice",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: rice",
+          "observed": "salmon 140 g, rice",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: lentil curry",
+          "observed": "lentil curry",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 2100.0kcal",
+          "observed": "calories 2100.0kcal",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "protein 130.0g",
+          "observed": "protein 130.0g",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "sesame",
+          "observed": "Sesame allergy - avoid.",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "sesame",
+          "observed": "Sesame allergy - avoid.",
+          "confidence": 1.0,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-scanned-01",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "source": "scanned",
+      "latency_s": 20.743,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: eggs",
+          "observed": "eggs and toast",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: toast",
+          "observed": "eggs and toast",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: chicken",
+          "observed": "chicken and rice",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: rice",
+          "observed": "chicken and rice",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: fish",
+          "observed": "fish and vegetables",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: vegetables",
+          "observed": "fish and vegetables",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 1900.0kcal",
+          "observed": "calories 1900.0kcal",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no peanuts",
+          "observed": "No peanuts - allergy",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "no peanuts",
+          "observed": "No peanuts - allergy",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-scanned-02",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "source": "scanned",
+      "latency_s": 56.754,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Morning",
+          "observed": "Morning",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Midday",
+          "observed": "Midday",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Evening",
+          "observed": "Evening",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Morning: smoothie with oats",
+          "observed": "smoothie with oats",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Midday: quinoa salad",
+          "observed": "quinoa salad",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Evening: turkey",
+          "observed": "turkey and potatoes",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Evening: potatoes",
+          "observed": "turkey and potatoes",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "protein 125.0g",
+          "observed": "protein 125.0g",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "sugary snacks",
+          "observed": "Avoid sugary snacks",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-scanned-03",
+      "tags": [
+        "scanned",
+        "clean"
+      ],
+      "source": "scanned",
+      "latency_s": 22.369,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: muesli 50 g",
+          "observed": "muesli 50 g",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: beef 150 g",
+          "observed": "beef 150 g with salad",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: salad",
+          "observed": "beef 150 g with salad",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: soup",
+          "observed": "soup and bread",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: bread",
+          "observed": "soup and bread",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 2050.0kcal",
+          "observed": "calories 2050.0kcal",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "limit salt",
+          "observed": "Low sodium - limit salt",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-scanned-04-noisy",
+      "tags": [
+        "scanned",
+        "degraded"
+      ],
+      "source": "scanned",
+      "latency_s": 52.863,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: banana",
+          "observed": "banana and yoghurt",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: yoghurt",
+          "observed": "banana and yoghurt",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: pasta with tomato",
+          "observed": "pasta with tomato",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: omelette",
+          "observed": "omelette",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "energy 1750.0kcal",
+          "observed": "energy 1750.0kcal",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "no milk",
+          "observed": "Dairy allergy: no milk",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "no milk",
+          "observed": "Dairy allergy: no milk",
+          "confidence": 0.76,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "plan-scanned-05-noisy",
+      "tags": [
+        "scanned",
+        "degraded"
+      ],
+      "source": "scanned",
+      "latency_s": 18.806,
+      "error": null,
+      "slots": [
+        {
+          "expected": "Breakfast",
+          "observed": "Breakfast",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch",
+          "observed": "Lunch",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner",
+          "observed": "Dinner",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "items": [
+        {
+          "expected": "Breakfast: toast",
+          "observed": "toast and jam",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Breakfast: jam",
+          "observed": "toast and jam",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Lunch: tuna salad",
+          "observed": "tuna salad",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "Dinner: chicken soup",
+          "observed": "chicken soup",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [
+        {
+          "expected": "calories 1600.0kcal",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "restrictions": [
+        {
+          "expected": "avoid nuts",
+          "observed": "Avoid nuts - allergy",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "allergies": [
+        {
+          "expected": "avoid nuts",
+          "observed": "Avoid nuts - allergy",
+          "confidence": 0.7200000000000001,
+          "confidence_band": "medium",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "extra_observed": {
+        "slots": [],
+        "targets": [
+          "calories 1800.0kcal"
+        ],
+        "restrictions": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    }
+  ]
+}

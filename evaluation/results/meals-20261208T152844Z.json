@@ -1,0 +1,1916 @@
+{
+  "kind": "meals",
+  "started_at": "2026-12-08T15:28:44.817274+00:00",
+  "model": "gemini-flash-lite-latest",
+  "summary": {
+    "cases_total": 42,
+    "fuzzy_matches": [
+      {
+        "expected": "bhature",
+        "observed": "bhatura"
+      }
+    ],
+    "cases_run": 41,
+    "cases_failed_to_run": 1,
+    "cases_passed": 41,
+    "missed_allergies": [],
+    "overall": {
+      "cases": 41,
+      "slot_recall": null,
+      "item_recall": 0.923,
+      "target_recall": null,
+      "restriction_recall": null,
+      "allergy_recall": null
+    },
+    "by_source": {
+      "text": {
+        "cases": 0,
+        "slot_recall": null,
+        "item_recall": null,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      },
+      "scanned": {
+        "cases": 0,
+        "slot_recall": null,
+        "item_recall": null,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      }
+    },
+    "by_tag": {
+      "clean": {
+        "cases": 36,
+        "slot_recall": null,
+        "item_recall": 0.925,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      },
+      "degraded": {
+        "cases": 5,
+        "slot_recall": null,
+        "item_recall": 0.909,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      },
+      "single_item": {
+        "cases": 16,
+        "slot_recall": null,
+        "item_recall": 0.812,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      },
+      "multi_item": {
+        "cases": 25,
+        "slot_recall": null,
+        "item_recall": 0.943,
+        "target_recall": null,
+        "restriction_recall": null,
+        "allergy_recall": null
+      }
+    },
+    "by_confidence_band": {
+      "high": {
+        "matches": 96,
+        "found_rate": 1.0
+      },
+      "medium": {
+        "matches": 0,
+        "found_rate": null
+      },
+      "low": {
+        "matches": 0,
+        "found_rate": null
+      }
+    },
+    "latency_s": {
+      "median": 6.033,
+      "worst": 37.208,
+      "samples": [
+        1.59,
+        1.772,
+        1.981,
+        1.987,
+        2.28,
+        2.406,
+        2.81,
+        3.043,
+        3.085,
+        3.24,
+        3.399,
+        4.138,
+        4.426,
+        4.482,
+        4.57,
+        4.672,
+        5.135,
+        5.452,
+        5.754,
+        5.852,
+        6.033,
+        7.085,
+        7.12,
+        7.735,
+        8.117,
+        8.211,
+        8.479,
+        8.891,
+        9.728,
+        9.935,
+        10.793,
+        12.661,
+        13.356,
+        13.645,
+        14.717,
+        15.152,
+        16.673,
+        16.828,
+        18.917,
+        22.364,
+        37.208
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "meal-01",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 7.085,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "apple",
+          "observed": "apple",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-02",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 7.12,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "apple",
+          "observed": "apple",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-03",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 10.793,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "white rice",
+          "observed": "white rice",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-04",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 2.28,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "pancakes",
+          "observed": "pancakes",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "maple syrup (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-05",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 6.033,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "margherita pizza",
+          "observed": "margherita pizza",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "fresh basil (0.95, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-06",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 1.987,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "margherita pizza",
+          "observed": "margherita pizza",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-07",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "source": null,
+      "latency_s": 4.138,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "hamburger",
+          "observed": "cheeseburger",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-08",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 8.479,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "hamburger",
+          "observed": "hamburger bun",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "lettuce (0.90, high)",
+          "tomato slice (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-09",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 9.935,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "caesar salad",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "romaine lettuce (0.95, high)",
+          "parmesan cheese (0.90, high)",
+          "croutons (0.65, medium)",
+          "caesar dressing (0.85, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-10",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 5.852,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "oatmeal",
+          "observed": "oatmeal",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-11",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 1.981,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "croissant",
+          "observed": "croissant",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-12",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 3.085,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "croissant sandwich",
+          "observed": "croissant sandwich",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "cheese (0.90, high)",
+          "ham (0.85, high)",
+          "arugula (0.90, high)",
+          "tomato (0.80, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-13",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "source": null,
+      "latency_s": 4.482,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "tomato soup",
+          "observed": "tomato soup",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-14",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 11.494,
+      "error": "GeminiError: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "slots": [],
+      "items": [],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {},
+      "passed": false,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-15",
+      "tags": [
+        "single_item",
+        "degraded"
+      ],
+      "source": null,
+      "latency_s": 12.661,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "omelette",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "fried egg (0.95, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-16",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 1.59,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "quinoa salad",
+          "observed": "quinoa salad",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "chives (0.98, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-17",
+      "tags": [
+        "single_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 16.673,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "potato salad",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "potato stew (0.85, high)",
+          "fresh herbs (0.90, high)",
+          "coleslaw (0.88, high)",
+          "bread (0.75, medium)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-18",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 14.717,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "quinoa",
+          "observed": "quinoa",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "dried apricots",
+          "observed": "dried apricot",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "almond slivers (0.85, high)",
+          "raisins (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-19",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 9.728,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "spaghetti bolognese",
+          "observed": "spaghetti with meat sauce",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "peas",
+          "observed": "green peas",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-20",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 16.828,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "spaghetti bolognese",
+          "observed": "spaghetti with meat sauce",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "broccoli",
+          "observed": "broccoli",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "peas",
+          "observed": "green peas",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-21",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 13.356,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "fried egg",
+          "observed": "fried egg",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "french fries",
+          "observed": "french fries",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-22",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 5.452,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "masala dosa",
+          "observed": "masala dosa",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "coconut chutney",
+          "observed": "coconut chutney",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "sambar",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "tomato chutney (0.85, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-23",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 15.152,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "masala dosa",
+          "observed": "masala dosa",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "vada",
+          "observed": "medu vada",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "chutney",
+          "observed": "tomato chutney",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "coconut chutney (0.85, high)",
+          "sambar (0.80, high)",
+          "water (0.99, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-24",
+      "tags": [
+        "multi_item",
+        "degraded"
+      ],
+      "source": null,
+      "latency_s": 7.735,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "samosa",
+          "observed": "samosa",
+          "confidence": 0.8,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "potato chips",
+          "observed": "potato chips",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "sandwich",
+          "observed": "sandwich",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "cake",
+          "observed": "cake",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-25",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 4.57,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "couscous",
+          "observed": "couscous",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "meat stew",
+          "observed": "beef stew",
+          "confidence": 0.8,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-26",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 5.754,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "omelette",
+          "observed": "omelette",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "sausage",
+          "observed": "sausage",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "green salad",
+          "observed": "mixed green salad",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "tomato",
+          "observed": "cherry tomatoes",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "broccoli",
+          "observed": "broccoli",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "bell pepper (0.75, medium)",
+          "cheese slices (0.80, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-27",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 8.211,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "hummus",
+          "observed": "hummus with spiced meat",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "pita bread",
+          "observed": "flatbread",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "chopped salad",
+          "observed": "chopped salad",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "ground beef",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-28",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 22.364,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "okra",
+          "observed": "bhindi masala",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "chapati",
+          "observed": "roti",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "dal",
+          "observed": "dal",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "white rice",
+          "observed": "white rice",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-29",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 5.135,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "white rice",
+          "observed": "white rice",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "dal",
+          "observed": "dal",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "curry",
+          "observed": "vegetable curry",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "papad",
+          "observed": "papad",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "fried snacks (0.70, medium)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-30",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 1.772,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "roast beef",
+          "observed": "roast beef",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "yorkshire pudding",
+          "observed": "Yorkshire pudding",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "roast potatoes",
+          "observed": "roast potato",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "broccoli",
+          "observed": "savoy cabbage",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "broccoli (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-31",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 18.917,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "roast meat",
+          "observed": "roast beef",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "yorkshire pudding",
+          "observed": "Yorkshire pudding",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "carrots",
+          "observed": "carrots",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "mashed potatoes",
+          "observed": "mashed potatoes",
+          "confidence": 0.92,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "greens",
+          "observed": "greens",
+          "confidence": 0.8,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "gravy (0.95, high)",
+          "green beans (0.85, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-32",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 4.672,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "schnitzel",
+          "observed": "chicken schnitzel",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "baked potatoes",
+          "observed": "roasted baby potatoes",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "chopped salad",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "lemon wedge (0.98, high)",
+          "chopped vegetable salad (0.92, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-33",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 8.117,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "grapes",
+          "observed": "red grapes",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "strawberry",
+          "observed": "strawberry",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "sandwich",
+          "observed": "sandwich",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "cookies",
+          "observed": "chocolate chip cookies",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "cucumber",
+          "observed": "cucumber slices",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "carrots",
+          "observed": "baby carrots",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-34",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 4.426,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "bacon",
+          "observed": "bacon",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "fried egg",
+          "observed": "fried egg",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "toast",
+          "observed": "toast",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-35",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 3.043,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "bacon",
+          "observed": "bacon",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "poached egg",
+          "observed": "poached egg",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "mushrooms",
+          "observed": "saut\u00e9ed mushrooms",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "toast",
+          "observed": "toast",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "tomato ketchup (0.98, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-36",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 3.24,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "chicken curry",
+          "observed": "chicken curry",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "white rice",
+          "observed": "white rice",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "bell peppers",
+          "observed": "bell peppers",
+          "confidence": 0.92,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": []
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-37",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 37.208,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "lamb chops",
+          "observed": "lamb chops",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "rice",
+          "observed": "rice pilaf with vermicelli",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "grilled vegetables",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "roasted root vegetables and onions (0.92, high)",
+          "roasted garlic cloves (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-38",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 8.891,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "rack of lamb",
+          "observed": "lamb chops",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "potato gratin",
+          "observed": null,
+          "confidence": null,
+          "confidence_band": null,
+          "found": false,
+          "match_type": null
+        },
+        {
+          "expected": "ratatouille",
+          "observed": "ratatouille",
+          "confidence": 0.85,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "scalloped potatoes (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-39",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 3.399,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "sausages",
+          "observed": "sausages",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "mashed potatoes",
+          "observed": "mashed potatoes",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "peas",
+          "observed": "green peas",
+          "confidence": 0.99,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "fried onions",
+          "observed": "onion gravy",
+          "confidence": 0.92,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "fried onions (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-40",
+      "tags": [
+        "multi_item",
+        "degraded"
+      ],
+      "source": null,
+      "latency_s": 2.406,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "sausages",
+          "observed": "sausages",
+          "confidence": 0.92,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "peas",
+          "observed": "green peas",
+          "confidence": 0.96,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "mashed potatoes",
+          "observed": "mashed potatoes",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "yorkshire pudding",
+          "observed": "Yorkshire pudding",
+          "confidence": 0.98,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "gravy (0.90, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-41",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 13.645,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "bhature",
+          "observed": "bhatura",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "fuzzy"
+        },
+        {
+          "expected": "chole",
+          "observed": "chole",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "onion",
+          "observed": "sliced red onion",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "green chili",
+          "observed": "green chili pepper",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "lime wedge (0.95, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    },
+    {
+      "case_id": "meal-42",
+      "tags": [
+        "multi_item",
+        "clean"
+      ],
+      "source": null,
+      "latency_s": 2.81,
+      "error": null,
+      "slots": [],
+      "items": [
+        {
+          "expected": "maki rolls",
+          "observed": "maki rolls",
+          "confidence": 0.9,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "salmon sashimi",
+          "observed": "salmon nigiri",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "tuna sashimi",
+          "observed": "tuna sashimi",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        },
+        {
+          "expected": "nigiri",
+          "observed": "salmon nigiri",
+          "confidence": 0.95,
+          "confidence_band": "high",
+          "found": true,
+          "match_type": "exact"
+        }
+      ],
+      "targets": [],
+      "restrictions": [],
+      "allergies": [],
+      "extra_observed": {
+        "items": [
+          "salmon sashimi (0.95, high)",
+          "cucumber maki (0.85, high)"
+        ]
+      },
+      "passed": true,
+      "missed_allergies": []
+    }
+  ]
+}
