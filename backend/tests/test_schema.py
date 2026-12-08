@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from app.models import ChecklistInstance, DietPlan, User
 
 EXPECTED_TABLES = {
+    "stored_uploads",
     "users",
     "meal_logs",
     "food_items",
@@ -23,7 +24,8 @@ EXPECTED_TABLES = {
 
 def test_migration_creates_expected_tables(migrated_engine):
     """WP1-T03 / AC-3, NFR-13: `alembic upgrade head` on an empty DB creates exactly the six
-    domain tables (plus alembic_version)."""
+    domain tables, the stored_uploads table used for serverless hosting (migration 0002) and
+    alembic_version."""
     tables = set(inspect(migrated_engine).get_table_names())
     assert tables == EXPECTED_TABLES | {"alembic_version"}
 

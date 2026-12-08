@@ -4,6 +4,8 @@
  * (FR-03); a 401 drops the token and notifies subscribers so the app returns to login (FR-04).
  */
 
+import { shrinkImage } from "./shrinkImage";
+
 export const API_BASE_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 const TOKEN_KEY = "nutrisense.token";
@@ -341,9 +343,9 @@ export function updatePreferences(payload: PreferencesRequest): Promise<User> {
 }
 
 /** FR-05: send a meal photo for identification. Nothing is logged until confirmMeal(). */
-export function analyzeMealPhoto(file: File): Promise<AnalyzeResponse> {
+export async function analyzeMealPhoto(file: File): Promise<AnalyzeResponse> {
   const body = new FormData();
-  body.append("file", file);
+  body.append("file", await shrinkImage(file));
   return request<AnalyzeResponse>("/api/v1/meal_photo/analyze", {
     method: "POST",
     body,
