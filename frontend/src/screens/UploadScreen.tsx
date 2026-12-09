@@ -1,5 +1,7 @@
 /**
- * Meal photo upload (FR-05). One tap target opens the camera or file picker; the photo is sent
+ * Meal photo upload (FR-05). Two tap targets: one opens the camera directly, the other the photo
+ * library. A single input with `capture` would open only the camera on phones, so the library
+ * input has none. Either way the photo is sent
  * for analysis as soon as it is chosen so a single-item meal stays inside the 15 s budget
  * (NFR-08). Errors are shown in plain words with a retry (NFR-10).
  */
@@ -14,7 +16,8 @@ interface Props {
 }
 
 export default function UploadScreen({ analyze, onAnalyzed, onCancel }: Props) {
-  const inputId = useId();
+  const cameraId = useId();
+  const libraryId = useId();
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,16 +59,29 @@ export default function UploadScreen({ analyze, onAnalyzed, onCancel }: Props) {
           <>
             {error && <Notice tone="error">{error}</Notice>}
             <UploadTarget
-              htmlFor={inputId}
+              htmlFor={cameraId}
               icon="camera"
-              title={error ? "Try another photo" : "Take or choose a photo"}
-              hint="Camera or photo library"
+              title={error ? "Take another photo" : "Take a photo"}
+              hint="Opens your camera"
             />
             <input
-              id={inputId}
+              id={cameraId}
               type="file"
               accept="image/*"
               capture="environment"
+              className="visually-hidden"
+              onChange={handleChange}
+            />
+            <UploadTarget
+              htmlFor={libraryId}
+              icon="photo"
+              title="Choose from library"
+              hint="A photo you already took"
+            />
+            <input
+              id={libraryId}
+              type="file"
+              accept="image/*"
               className="visually-hidden"
               onChange={handleChange}
             />

@@ -49,7 +49,7 @@ test("US-01: photo → confirmed single-item meal within 15 s, counted in taps",
 
     await page.getByRole("button", { name: /log a meal from a photo/i }).click();
     runTaps += 1;
-    await page.setInputFiles('input[type="file"]', MEAL_PHOTO);
+    await page.setInputFiles('input[type="file"]:not([capture])', MEAL_PHOTO);
     runTaps += 1;
     await expect(page.getByRole("heading", { name: /check your meal/i })).toBeVisible();
 

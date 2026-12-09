@@ -32,7 +32,7 @@ const DESKTOP = { width: 1280, height: 800 };
  */
 async function uploadUntil(page, file, heading, { attempts = 8, waitMs = 20000 } = {}) {
   for (let i = 1; i <= attempts; i += 1) {
-    await page.setInputFiles('input[type="file"]', file);
+    await page.setInputFiles('input[type="file"]:not([capture])', file);
     const arrived = await page
       .getByRole("heading", { name: heading })
       .waitFor({ timeout: waitMs })
@@ -123,7 +123,7 @@ async function tour(page, theme) {
   await shot("meal-upload", "Upload a meal photo. FR-05.");
 
   // Wrong file type, to show the error path before the happy one.
-  await page.setInputFiles('input[type="file"]', path.join(FIXTURES, "plan.pdf"));
+  await page.setInputFiles('input[type="file"]:not([capture])', path.join(FIXTURES, "plan.pdf"));
   await page.getByRole("alert").waitFor({ timeout: 20000 });
   await shot("meal-upload-error", "A non-image upload names the formats that work. NFR-10.");
 

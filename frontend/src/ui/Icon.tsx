@@ -18,6 +18,13 @@ const PATHS = {
       <circle cx="12" cy="13" r="3.5" />
     </>
   ),
+  photo: (
+    <>
+      <rect x="4" y="5" width="16" height="14" rx="2" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="M20 16l-4.5-4.5L7 19" />
+    </>
+  ),
   document: (
     <>
       <path d="M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
