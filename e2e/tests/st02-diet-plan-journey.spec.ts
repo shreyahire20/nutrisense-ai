@@ -29,7 +29,7 @@ test("ST-02: upload a plan, edit a rule, confirm, tick a slot, and the tick pers
   // --- Upload the plan (FR-18) ---
   await page.getByRole("button", { name: /upload a diet plan/i }).click();
   await expect(page.getByText(/choose the pdf your nutritionist gave you/i)).toBeVisible();
-  await page.setInputFiles('input[type="file"]', PLAN_PDF);
+  await page.setInputFiles('input[type="file"]:not([capture])', PLAN_PDF);
 
   // --- Side-by-side review before anything is activated (FR-21, NFR-04) ---
   await expect(page.getByRole("heading", { name: /check your plan/i })).toBeVisible();
@@ -87,7 +87,7 @@ test("ST-02b: nothing is active until the plan is confirmed (NFR-04)", async ({
 
   // Upload and reach review, then leave without confirming.
   await page.getByRole("button", { name: /upload a diet plan/i }).click();
-  await page.setInputFiles('input[type="file"]', PLAN_PDF);
+  await page.setInputFiles('input[type="file"]:not([capture])', PLAN_PDF);
   await expect(page.getByRole("heading", { name: /check your plan/i })).toBeVisible();
   // Back returns to the upload step; Cancel from there returns home.
   await page.getByRole("button", { name: "Back" }).click();

@@ -44,7 +44,7 @@ test("ST-01: sign up, survey, upload, correct, confirm, meal appears in history"
 
   // --- Upload (FR-05) ---
   await expect(page.getByRole("heading", { name: /log a meal/i })).toBeVisible();
-  await page.setInputFiles('input[type="file"]', MEAL_PHOTO);
+  await page.setInputFiles('input[type="file"]:not([capture])', MEAL_PHOTO);
 
   // --- Review: detections with confidence, nothing saved yet (FR-06, FR-08, NFR-05) ---
   await expect(page.getByRole("heading", { name: /check your meal/i })).toBeVisible();
@@ -104,7 +104,7 @@ test("ST-01b: the logged meal survives a reload and the dashboard totals it", as
   await page.getByRole("button", { name: "Continue" }).click();
 
   await page.getByRole("button", { name: /log a meal from a photo/i }).click();
-  await page.setInputFiles('input[type="file"]', MEAL_PHOTO);
+  await page.setInputFiles('input[type="file"]:not([capture])', MEAL_PHOTO);
   await expect(page.getByRole("heading", { name: /check your meal/i })).toBeVisible();
   await page.getByRole("button", { name: /confirm meal/i }).click();
   await expect(page.getByRole("heading", { name: /meal logged/i })).toBeVisible();

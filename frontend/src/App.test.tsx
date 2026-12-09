@@ -99,7 +99,7 @@ test("WP3-T06 / AC-10, FR-05: home offers the photo flow; cancelling returns hom
   render(<App />);
   await userEvent.click(await screen.findByRole("button", { name: /log a meal from a photo/i }));
 
-  expect(screen.getByLabelText(/take or choose a photo/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/choose from library/i)).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: /cancel/i }));
   expect(await screen.findByRole("button", { name: /log a meal from a photo/i })).toBeInTheDocument();
 });

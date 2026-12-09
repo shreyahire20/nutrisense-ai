@@ -168,7 +168,7 @@ test("NUTRI-18: every screen, recorded and audited", async ({ page }) => {
   await page.getByRole("button", { name: /log a meal from a photo/i }).click();
   await expect(page.getByRole("heading", { name: /log a meal/i })).toBeVisible();
   await shot(page, "meal-upload");
-  await page.setInputFiles('input[type="file"]', path.join(FIXTURES, "meal.jpg"));
+  await page.setInputFiles('input[type="file"]:not([capture])', path.join(FIXTURES, "meal.jpg"));
   await expect(page.getByRole("heading", { name: /check your meal/i })).toBeVisible();
   await shot(page, "meal-review");
   await page.getByRole("button", { name: /confirm meal/i }).click();
@@ -180,7 +180,7 @@ test("NUTRI-18: every screen, recorded and audited", async ({ page }) => {
   await page.getByRole("button", { name: /upload a diet plan/i }).click();
   await expect(page.getByText(/choose the pdf your nutritionist gave you/i)).toBeVisible();
   await shot(page, "plan-upload");
-  await page.setInputFiles('input[type="file"]', path.join(FIXTURES, "plan.pdf"));
+  await page.setInputFiles('input[type="file"]:not([capture])', path.join(FIXTURES, "plan.pdf"));
   await expect(page.getByRole("heading", { name: /check your plan/i })).toBeVisible({ timeout: 30_000 });
   await shot(page, "plan-review");
   await page.getByRole("button", { name: /confirm plan/i }).click();
@@ -219,7 +219,7 @@ test("NUTRI-18: every screen, recorded and audited", async ({ page }) => {
 
   await page.getByRole("button", { name: /log a meal from a photo/i }).click();
   await page.route("**/meal_photo/analyze**", (route) => route.abort());
-  await page.setInputFiles('input[type="file"]', path.join(FIXTURES, "meal.jpg"));
+  await page.setInputFiles('input[type="file"]:not([capture])', path.join(FIXTURES, "meal.jpg"));
   await expect(page.getByRole("alert")).toBeVisible();
   await shot(page, "meal-upload-error");
   await page.unroute("**/meal_photo/analyze**");
