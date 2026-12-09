@@ -1,7 +1,12 @@
 # Free deployment on Vercel + Neon
 
 The public demo runs on free plans only: two Vercel Hobby projects from this repository and a
-Neon Postgres database. The Docker runbook in [DEPLOYMENT.md](DEPLOYMENT.md) still works for a VM.
+Neon Postgres database.
+
+Live: website https://nutrisense-shreya.vercel.app, API https://nutrisense-api-shreya-two.vercel.app
+(check `/health`). Both redeploy automatically on every push to `main`.
+
+The Docker runbook in [DEPLOYMENT.md](DEPLOYMENT.md) still works for a VM.
 
 | Part | Where | Vercel "Root Directory" |
 | --- | --- | --- |
@@ -34,7 +39,7 @@ Environment variables (Production):
 | `MAX_UPLOAD_BYTES` | `4000000` |
 | `GEMINI_API_KEY` | from Google AI Studio |
 | `GEMINI_TIMEOUT_SECONDS` | `60` |
-| `USDA_API_KEY` | optional |
+| `USDA_API_KEY` | optional, free at https://fdc.nal.usda.gov/api-key-signup. Without it meals log without nutrition values (FR-10) |
 | `CORS_ORIGINS` | `["https://<website>.vercel.app"]` |
 
 Check: `https://<api>.vercel.app/health` answers `{"status":"ok"}`.

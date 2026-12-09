@@ -19,6 +19,15 @@ Phase 1 MVP, built as a solo academic project for IU International University of
 Sciences. `CONTEXT.md` is the conception-report baseline and the source of the FR/NFR/WP/test
 IDs used throughout the code, commits and issue tracker.
 
+## Live demo
+
+- Website: https://nutrisense-shreya.vercel.app
+- API health check: https://nutrisense-api-shreya-two.vercel.app/health
+
+Both run on free plans (two Vercel Hobby projects and a Neon Postgres database). How it is
+set up is in [`docs/DEPLOYMENT-VERCEL.md`](docs/DEPLOYMENT-VERCEL.md). The database sleeps
+when idle, so the first request after a quiet spell takes a second or two longer.
+
 ## Status
 
 Phase 1 is feature-complete. `docs/ACCEPTANCE.md` is the acceptance record: every Must-have
@@ -31,7 +40,7 @@ the AI actually does is `evaluation/FINDINGS.md`.
 You need Docker, and for the AI features a Google Gemini API key.
 
 ```bash
-cp .env.example .env     # then fill in JWT_SECRET and GEMINI_API_KEY
+cp .env.example .env     # then fill in JWT_SECRET and GEMINI_API_KEY (USDA_API_KEY optional)
 docker compose up --build
 ```
 
@@ -39,7 +48,9 @@ The SPA is then on http://localhost:5173 and the API on http://localhost:8000.
 `GET /health` answers `{"status":"ok"}`; the API's own docs are at http://localhost:8000/docs.
 
 Without a Gemini key everything except the two AI endpoints works; those answer 503 with a
-clear message rather than failing oddly.
+clear message rather than failing oddly. Without a USDA FoodData Central key
+(free at https://fdc.nal.usda.gov/api-key-signup) meals are logged without nutrition values,
+because the app never lets the model invent them.
 
 ### Without Docker
 
@@ -110,7 +121,9 @@ docs/          acceptance record, test record, user and technical guides
 |---|---|
 | [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md) | Using the app, with no reference to internals |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Architecture, configuration, maintenance, known limits |
-| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deploying it, start to finish, including rollback |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deploying it with Docker on a VM, start to finish, including rollback |
+| [`docs/DEPLOYMENT-VERCEL.md`](docs/DEPLOYMENT-VERCEL.md) | The free public demo on Vercel + Neon |
+| [`HOW_TO_RUN_THIS_APP.md`](HOW_TO_RUN_THIS_APP.md) | Step-by-step local setup for non-developers |
 | [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md) | AT-01: every requirement and its evidence (generated) |
 | [`docs/TEST-RECORD.md`](docs/TEST-RECORD.md) | Every test case in the report's §9 and where it lives |
 | [`docs/PHASE-2-INPUTS.md`](docs/PHASE-2-INPUTS.md) | What Phase 1 left for Phase 2, and why |
